@@ -1,6 +1,13 @@
 // ==========================================
 // QUINN'S PORTFOLIO JAVASCRIPT
 // ==========================================
+//
+// REVIEW CHANGE (teacher review): Every change in this file is marked
+// "REVIEW CHANGE". The file has 3 parts:
+//   1. Page buttons (this section)
+//   2. Visual effects (the middle block)
+//   3. Cursor glow + trail (the last block)
+
 
 
 // ==========================================
@@ -61,6 +68,9 @@ if (surpriseBtn) {
 // ==========================================
 // HELLO BUTTON
 // ==========================================
+// REVIEW NOTE: index.html used to have its own copy of this code. Two
+// copies declared the same const names, which stopped this whole file
+// from running on the home page. Only this copy is kept now.
 
 const helloBtn =
   document.querySelector("#helloBtn");
@@ -156,6 +166,8 @@ messageButtons.forEach(
 // ==========================================
 // GOAL BUTTON
 // ==========================================
+// REVIEW NOTE: No page has a #goalBtn element, so this block never runs.
+// Either add a button with id="goalBtn" to a page or delete this block.
 
 const goalBtn =
   document.querySelector("#goalBtn");
@@ -461,10 +473,15 @@ if (secretBtn) {
   );
 
 }
+
 /* =========================================================
-   QUINN PORTFOLIO VISUAL UPGRADE
-   JAVASCRIPT ADD-ON
-   Paste at the VERY BOTTOM of script.js
+   QUINN PORTFOLIO VISUAL EFFECTS
+   REVIEW CHANGE (teacher review): This section used to be a long
+   add-on pasted in twice. Several parts looked for HTML elements
+   that were never added to the pages (a scroll bar, a particle
+   canvas, a back-to-top button, an FX button, a second mouse glow).
+   Those parts never ran, so they were removed. Everything that does
+   run is kept below.
    ========================================================= */
 
 (function () {
@@ -476,470 +493,82 @@ if (secretBtn) {
      BASIC SETUP
      ===================================================== */
 
-  const body =
-    document.body;
+  const body = document.body;
 
   if (!body) {
     return;
   }
 
-
+  // Respect visitors who turn on "reduce motion" in their computer settings
   const reduceMotion =
-    window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-
+  // True for mouse users, false for most phones and tablets
   const finePointer =
-    window.matchMedia(
-      "(pointer:fine)"
-    ).matches;
+    window.matchMedia("(pointer:fine)").matches;
 
 
   /* =====================================================
-     TOAST SYSTEM
+     TOAST MESSAGES
+     REVIEW CHANGE: The toast <div> was never added to the HTML,
+     so every toast (welcome message, secret mode message) did
+     nothing. The script now creates the element if it is missing.
      ===================================================== */
 
-  const toast =
-    document.getElementById(
-      "quinnToast"
-    );
+  let toast = document.getElementById("quinnToast");
 
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "quinnToast";
+    body.appendChild(toast);
+  }
 
   let toastTimer;
 
-
   function quinnToast(message) {
 
-    if (!toast) {
-      return;
-    }
+    toast.textContent = message;
 
+    toast.classList.remove("show");
 
-    toast.textContent =
-      message;
+    void toast.offsetWidth; // restarts the CSS animation
 
+    toast.classList.add("show");
 
-    toast.classList.remove(
-      "show"
-    );
+    clearTimeout(toastTimer);
 
-
-    void toast.offsetWidth;
-
-
-    toast.classList.add(
-      "show"
-    );
-
-
-    clearTimeout(
-      toastTimer
-    );
-
-
-    toastTimer =
-      setTimeout(
-        function () {
-
-          toast.classList.remove(
-            "show"
-          );
-
-        },
-        2300
-      );
+    toastTimer = setTimeout(function () {
+      toast.classList.remove("show");
+    }, 2300);
 
   }
-
-
-  window.quinnToast =
-    quinnToast;
 
 
   /* =====================================================
-     SCROLL PROGRESS
+     SCROLL STATE
+     Adds the "quinn-scrolled" class to <body> once the visitor
+     scrolls. style.css uses that class to change the header.
+     REVIEW CHANGE: The progress bar and back-to-top button code was
+     removed because those elements were never added to the pages.
      ===================================================== */
-
-  const progress =
-    document.getElementById(
-      "quinnScrollProgress"
-    );
-
-
-  const topButton =
-    document.getElementById(
-      "quinnTopButton"
-    );
-
 
   function updateScroll() {
 
-    const max =
-      document.documentElement
-        .scrollHeight -
-      window.innerHeight;
-
-
-    const percent =
-      max > 0
-        ? (
-            window.scrollY /
-            max
-          ) * 100
-        : 0;
-
-
-    if (progress) {
-
-      progress.style.width =
-        percent + "%";
-
-    }
-
-
-    if (topButton) {
-
-      topButton.classList.toggle(
-        "show",
-        window.scrollY > 450
-      );
-
-    }
-
-
     if (window.scrollY > 40) {
-
-      body.classList.add(
-        "quinn-scrolled"
-      );
-
+      body.classList.add("quinn-scrolled");
     } else {
-
-      body.classList.remove(
-        "quinn-scrolled"
-      );
-
+      body.classList.remove("quinn-scrolled");
     }
 
   }
-
 
   window.addEventListener(
     "scroll",
     updateScroll,
-    {
-      passive: true
-    }
+    { passive: true }
   );
 
-
   updateScroll();
-
-
-  /* =====================================================
-     BACK TO TOP
-     ===================================================== */
-
-  if (topButton) {
-
-    topButton.addEventListener(
-      "click",
-      function () {
-
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth"
-        });
-
-      }
-    );
-
-  }
-
-
-  /* =====================================================
-     MOUSE LIGHTING
-     ===================================================== */
-
-  const mouseGlow =
-    document.getElementById(
-      "quinnMouseGlow"
-    );
-
-
-  const mouseRing =
-    document.getElementById(
-      "quinnMouseRing"
-    );
-
-
-  if (
-    finePointer &&
-    !reduceMotion
-  ) {
-
-    let mouseX =
-      window.innerWidth / 2;
-
-    let mouseY =
-      window.innerHeight / 2;
-
-
-    let ringX =
-      mouseX;
-
-    let ringY =
-      mouseY;
-
-
-    window.addEventListener(
-      "pointermove",
-      function (event) {
-
-        mouseX =
-          event.clientX;
-
-        mouseY =
-          event.clientY;
-
-
-        if (mouseGlow) {
-
-          mouseGlow.style.left =
-            mouseX + "px";
-
-          mouseGlow.style.top =
-            mouseY + "px";
-
-        }
-
-      },
-      {
-        passive: true
-      }
-    );
-
-
-    function moveRing() {
-
-      ringX +=
-        (
-          mouseX -
-          ringX
-        ) * 0.15;
-
-
-      ringY +=
-        (
-          mouseY -
-          ringY
-        ) * 0.15;
-
-
-      if (mouseRing) {
-
-        mouseRing.style.transform =
-          "translate3d(" +
-          ringX +
-          "px," +
-          ringY +
-          "px,0)";
-
-      }
-
-
-      requestAnimationFrame(
-        moveRing
-      );
-
-    }
-
-
-    requestAnimationFrame(
-      moveRing
-    );
-
-  }
-
-
-  /* =====================================================
-     PARTICLE SYSTEM
-     ===================================================== */
-
-  const canvas =
-    document.getElementById(
-      "quinnParticles"
-    );
-
-
-  if (
-    canvas &&
-    !reduceMotion
-  ) {
-
-    const ctx =
-      canvas.getContext("2d");
-
-
-    let particles = [];
-
-
-    function resizeCanvas() {
-
-      canvas.width =
-        window.innerWidth;
-
-      canvas.height =
-        window.innerHeight;
-
-    }
-
-
-    resizeCanvas();
-
-
-    window.addEventListener(
-      "resize",
-      resizeCanvas
-    );
-
-
-    const particleCount =
-      window.innerWidth < 700
-        ? 24
-        : 55;
-
-
-    for (
-      let i = 0;
-      i < particleCount;
-      i++
-    ) {
-
-      particles.push({
-
-        x:
-          Math.random() *
-          canvas.width,
-
-        y:
-          Math.random() *
-          canvas.height,
-
-        size:
-          Math.random() *
-          2 +
-          0.5,
-
-        speedX:
-          (
-            Math.random() -
-            0.5
-          ) * 0.25,
-
-        speedY:
-          (
-            Math.random() -
-            0.5
-          ) * 0.25,
-
-        opacity:
-          Math.random() *
-          0.55 +
-          0.15
-
-      });
-
-    }
-
-
-    function drawParticles() {
-
-      ctx.clearRect(
-        0,
-        0,
-        canvas.width,
-        canvas.height
-      );
-
-
-      particles.forEach(
-        function (particle) {
-
-          particle.x +=
-            particle.speedX;
-
-          particle.y +=
-            particle.speedY;
-
-
-          if (
-            particle.x < -10
-          ) {
-            particle.x =
-              canvas.width + 10;
-          }
-
-
-          if (
-            particle.x >
-            canvas.width + 10
-          ) {
-            particle.x = -10;
-          }
-
-
-          if (
-            particle.y < -10
-          ) {
-            particle.y =
-              canvas.height + 10;
-          }
-
-
-          if (
-            particle.y >
-            canvas.height + 10
-          ) {
-            particle.y = -10;
-          }
-
-
-          ctx.beginPath();
-
-
-          ctx.arc(
-            particle.x,
-            particle.y,
-            particle.size,
-            0,
-            Math.PI * 2
-          );
-
-
-          ctx.fillStyle =
-            "rgba(90, 210, 255, " +
-            particle.opacity +
-            ")";
-
-
-          ctx.fill();
-
-        }
-      );
-
-
-      requestAnimationFrame(
-        drawParticles
-      );
-
-    }
-
-
-    drawParticles();
-
-  }
 
 
   /* =====================================================
@@ -958,295 +587,135 @@ if (secretBtn) {
       ".fact"
     );
 
+  cards.forEach(function (card) {
 
-  cards.forEach(
-    function (card) {
+    card.style.setProperty("--shine-x", "50%");
+    card.style.setProperty("--shine-y", "50%");
 
-      card.style.setProperty(
-        "--shine-x",
-        "50%"
-      );
-
-
-      card.style.setProperty(
-        "--shine-y",
-        "50%"
-      );
-
-
-      if (
-        !finePointer ||
-        reduceMotion
-      ) {
-        return;
-      }
-
-
-      card.addEventListener(
-        "pointermove",
-        function (event) {
-
-          const rect =
-            card.getBoundingClientRect();
-
-
-          const x =
-            (
-              event.clientX -
-              rect.left
-            ) / rect.width;
-
-
-          const y =
-            (
-              event.clientY -
-              rect.top
-            ) / rect.height;
-
-
-          const rotateX =
-            (
-              (0.5 - y) *
-              5
-            ).toFixed(2);
-
-
-          const rotateY =
-            (
-              (x - 0.5) *
-              5
-            ).toFixed(2);
-
-
-          card.style.transform =
-            "perspective(900px) " +
-            "rotateX(" +
-            rotateX +
-            "deg) " +
-            "rotateY(" +
-            rotateY +
-            "deg) " +
-            "translateY(-5px)";
-
-
-          card.style.setProperty(
-            "--shine-x",
-            (x * 100) +
-            "%"
-          );
-
-
-          card.style.setProperty(
-            "--shine-y",
-            (y * 100) +
-            "%"
-          );
-
-        }
-      );
-
-
-      card.addEventListener(
-        "pointerleave",
-        function () {
-
-          card.style.transform =
-            "";
-
-          card.style.setProperty(
-            "--shine-x",
-            "50%"
-          );
-
-
-          card.style.setProperty(
-            "--shine-y",
-            "50%"
-          );
-
-        }
-      );
-
+    if (!finePointer || reduceMotion) {
+      return;
     }
-  );
+
+    card.addEventListener(
+      "pointermove",
+      function (event) {
+
+        const rect = card.getBoundingClientRect();
+
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+
+        const rotateX = ((0.5 - y) * 5).toFixed(2);
+        const rotateY = ((x - 0.5) * 5).toFixed(2);
+
+        card.style.transform =
+          "perspective(900px) " +
+          "rotateX(" + rotateX + "deg) " +
+          "rotateY(" + rotateY + "deg) " +
+          "translateY(-5px)";
+
+        card.style.setProperty("--shine-x", (x * 100) + "%");
+        card.style.setProperty("--shine-y", (y * 100) + "%");
+
+      }
+    );
+
+    card.addEventListener(
+      "pointerleave",
+      function () {
+
+        card.style.transform = "";
+        card.style.setProperty("--shine-x", "50%");
+        card.style.setProperty("--shine-y", "50%");
+
+      }
+    );
+
+  });
 
 
   /* =====================================================
      BUTTON MAGNET EFFECT
+     Buttons lean slightly toward the mouse.
      ===================================================== */
 
-  if (
-    finePointer &&
-    !reduceMotion
-  ) {
+  if (finePointer && !reduceMotion) {
 
     document
-      .querySelectorAll(
-        ".button, .small-button"
-      )
-      .forEach(
-        function (button) {
+      .querySelectorAll(".button, .small-button")
+      .forEach(function (button) {
 
-          button.addEventListener(
-            "pointermove",
-            function (event) {
+        button.addEventListener(
+          "pointermove",
+          function (event) {
 
-              const rect =
-                button.getBoundingClientRect();
+            const rect = button.getBoundingClientRect();
 
+            const x = event.clientX - rect.left - rect.width / 2;
+            const y = event.clientY - rect.top - rect.height / 2;
 
-              const x =
-                event.clientX -
-                rect.left -
-                rect.width / 2;
+            button.style.transform =
+              "translate(" + (x * 0.08) + "px," + (y * 0.08) + "px)";
 
+          }
+        );
 
-              const y =
-                event.clientY -
-                rect.top -
-                rect.height / 2;
+        button.addEventListener(
+          "pointerleave",
+          function () {
+            button.style.transform = "";
+          }
+        );
 
-
-              button.style.transform =
-                "translate(" +
-                (x * 0.08) +
-                "px," +
-                (y * 0.08) +
-                "px)";
-
-            }
-          );
-
-
-          button.addEventListener(
-            "pointerleave",
-            function () {
-
-              button.style.transform =
-                "";
-
-            }
-          );
-
-        }
-      );
+      });
 
   }
 
 
   /* =====================================================
      CLICK SPARKS
+     Little sparks fly out when a button or card is pressed.
      ===================================================== */
 
-  function makeSpark(
-    x,
-    y
-  ) {
+  function makeSpark(x, y) {
 
-    const spark =
-      document.createElement(
-        "span"
-      );
+    const spark = document.createElement("span");
 
+    spark.className = "quinn-spark";
 
-    spark.className =
-      "quinn-spark";
+    spark.style.left = x + "px";
+    spark.style.top = y + "px";
 
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 25 + Math.random() * 50;
 
-    spark.style.left =
-      x + "px";
+    spark.style.setProperty("--spark-x", (Math.cos(angle) * distance) + "px");
+    spark.style.setProperty("--spark-y", (Math.sin(angle) * distance) + "px");
 
+    document.body.appendChild(spark);
 
-    spark.style.top =
-      y + "px";
-
-
-    const angle =
-      Math.random() *
-      Math.PI *
-      2;
-
-
-    const distance =
-      25 +
-      Math.random() *
-      50;
-
-
-    spark.style.setProperty(
-      "--spark-x",
-      (
-        Math.cos(angle) *
-        distance
-      ) + "px"
-    );
-
-
-    spark.style.setProperty(
-      "--spark-y",
-      (
-        Math.sin(angle) *
-        distance
-      ) + "px"
-    );
-
-
-    document.body.appendChild(
-      spark
-    );
-
-
-    setTimeout(
-      function () {
-
-        spark.remove();
-
-      },
-      700
-    );
+    setTimeout(function () {
+      spark.remove();
+    }, 700);
 
   }
-
 
   document.addEventListener(
     "pointerdown",
     function (event) {
 
-      const target =
-        event.target.closest(
-          "button, a, .card, " +
-          ".fun-card, .fact"
-        );
+      const target = event.target.closest(
+        "button, a, .card, .fun-card, .fact"
+      );
 
-
-      if (!target) {
+      if (!target || !finePointer) {
         return;
       }
 
-
-      if (!finePointer) {
-        return;
-      }
-
-
-      for (
-        let i = 0;
-        i < 6;
-        i++
-      ) {
-
-        setTimeout(
-          function () {
-
-            makeSpark(
-              event.clientX,
-              event.clientY
-            );
-
-          },
-          i * 25
-        );
-
+      for (let i = 0; i < 6; i++) {
+        setTimeout(function () {
+          makeSpark(event.clientX, event.clientY);
+        }, i * 25);
       }
 
     }
@@ -1255,96 +724,46 @@ if (secretBtn) {
 
   /* =====================================================
      RIPPLE EFFECT
+     A soft circle spreads out from where a button was clicked.
      ===================================================== */
 
   document.addEventListener(
     "click",
     function (event) {
 
-      const target =
-        event.target.closest(
-          ".button, " +
-          ".small-button, " +
-          ".card, " +
-          ".fun-card, " +
-          ".fact"
-        );
-
+      const target = event.target.closest(
+        ".button, .small-button, .card, .fun-card, .fact"
+      );
 
       if (!target) {
         return;
       }
 
-
-      if (
-        getComputedStyle(
-          target
-        ).position ===
-        "static"
-      ) {
-        target.style.position =
-          "relative";
+      if (getComputedStyle(target).position === "static") {
+        target.style.position = "relative";
       }
 
+      const rect = target.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
 
-      const rect =
-        target.getBoundingClientRect();
+      const ripple = document.createElement("span");
 
+      ripple.className = "quinn-ripple";
 
-      const size =
-        Math.max(
-          rect.width,
-          rect.height
-        );
-
-
-      const ripple =
-        document.createElement(
-          "span"
-        );
-
-
-      ripple.className =
-        "quinn-ripple";
-
-
-      ripple.style.width =
-        size + "px";
-
-
-      ripple.style.height =
-        size + "px";
-
+      ripple.style.width = size + "px";
+      ripple.style.height = size + "px";
 
       ripple.style.left =
-        (
-          event.clientX -
-          rect.left -
-          size / 2
-        ) + "px";
-
+        (event.clientX - rect.left - size / 2) + "px";
 
       ripple.style.top =
-        (
-          event.clientY -
-          rect.top -
-          size / 2
-        ) + "px";
+        (event.clientY - rect.top - size / 2) + "px";
 
+      target.appendChild(ripple);
 
-      target.appendChild(
-        ripple
-      );
-
-
-      setTimeout(
-        function () {
-
-          ripple.remove();
-
-        },
-        700
-      );
+      setTimeout(function () {
+        ripple.remove();
+      }, 700);
 
     }
   );
@@ -1352,6 +771,7 @@ if (secretBtn) {
 
   /* =====================================================
      SCROLL REVEAL
+     Sections fade up as they come into view.
      ===================================================== */
 
   const revealElements =
@@ -1362,186 +782,53 @@ if (secretBtn) {
       "footer"
     );
 
+  if ("IntersectionObserver" in window && !reduceMotion) {
 
-  if (
-    "IntersectionObserver" in window &&
-    !reduceMotion
-  ) {
+    const revealObserver = new IntersectionObserver(
+      function (entries) {
 
-    const revealObserver =
-      new IntersectionObserver(
-        function (entries) {
+        entries.forEach(function (entry) {
 
-          entries.forEach(
-            function (entry) {
+          if (!entry.isIntersecting) {
+            return;
+          }
 
-              if (
-                !entry.isIntersecting
-              ) {
-                return;
-              }
+          entry.target.classList.add("quinn-visible");
+          revealObserver.unobserve(entry.target);
 
+        });
 
-              entry.target.classList.add(
-                "quinn-visible"
-              );
-
-
-              revealObserver.unobserve(
-                entry.target
-              );
-
-            }
-          );
-
-        },
-        {
-          threshold: 0.08
-        }
-      );
-
-
-    revealElements.forEach(
-      function (element) {
-
-        element.classList.add(
-          "quinn-reveal"
-        );
-
-
-        revealObserver.observe(
-          element
-        );
-
-      }
+      },
+      { threshold: 0.08 }
     );
+
+    revealElements.forEach(function (element) {
+      element.classList.add("quinn-reveal");
+      revealObserver.observe(element);
+    });
 
   } else {
 
-    revealElements.forEach(
-      function (element) {
-
-        element.classList.add(
-          "quinn-visible"
-        );
-
-      }
-    );
+    // Older browsers, or "reduce motion" turned on: show everything right away
+    revealElements.forEach(function (element) {
+      element.classList.add("quinn-visible");
+    });
 
   }
-
-
-  /* =====================================================
-     FX TOGGLE
-     ===================================================== */
-
-  const fxButton =
-    document.getElementById(
-      "quinnFxButton"
-    );
-
-
-  if (fxButton) {
-
-    fxButton.addEventListener(
-      "click",
-      function () {
-
-        const disabled =
-          body.classList.toggle(
-            "quinn-fx-off"
-          );
-
-
-        fxButton.textContent =
-          disabled
-            ? "⚪ FX"
-            : "✨ FX";
-
-
-        if (disabled) {
-
-          quinnToast(
-            "Visual effects paused"
-          );
-
-        } else {
-
-          quinnToast(
-            "Visual effects enabled ✨"
-          );
-
-        }
-
-      }
-    );
-
-  }
-
-
-  /* =====================================================
-     KEYBOARD SHORTCUT
-     E = FX
-     ESC = TOP
-     ===================================================== */
-
-  document.addEventListener(
-    "keydown",
-    function (event) {
-
-      const active =
-        document.activeElement;
-
-
-      const typing =
-        active &&
-        (
-          active.tagName === "INPUT" ||
-          active.tagName === "TEXTAREA" ||
-          active.isContentEditable
-        );
-
-
-      if (
-        !typing &&
-        event.key.toLowerCase() === "e" &&
-        fxButton
-      ) {
-
-        fxButton.click();
-
-      }
-
-
-      if (
-        event.key === "Escape" &&
-        topButton &&
-        window.scrollY > 450
-      ) {
-
-        topButton.click();
-
-      }
-
-    }
-  );
 
 
   /* =====================================================
      EASTER EGG
-     CLICK QUINN LOGO 5 TIMES
+     Click the QUINN logo 5 times quickly.
+     REVIEW CHANGE: The class is now added to <html> (not <body>)
+     so the colour-shift effect in style.css can use it, and so the
+     fixed-position cursor is not moved by a CSS filter on <body>.
      ===================================================== */
 
-  const logo =
-    document.querySelector(
-      ".logo"
-    );
-
+  const logo = document.querySelector(".logo");
 
   let logoClicks = 0;
-
   let logoTimer;
-
 
   if (logo) {
 
@@ -1551,50 +838,23 @@ if (secretBtn) {
 
         logoClicks++;
 
+        clearTimeout(logoTimer);
 
-        clearTimeout(
-          logoTimer
-        );
+        logoTimer = setTimeout(function () {
+          logoClicks = 0;
+        }, 1500);
 
-
-        logoTimer =
-          setTimeout(
-            function () {
-
-              logoClicks = 0;
-
-            },
-            1500
-          );
-
-
-        if (
-          logoClicks === 5
-        ) {
+        if (logoClicks === 5) {
 
           logoClicks = 0;
 
+          document.documentElement.classList.add("quinn-secret-mode");
 
-          body.classList.add(
-            "quinn-secret-mode"
-          );
+          quinnToast("🚀 SECRET MODE ACTIVATED!");
 
-
-          quinnToast(
-            "🚀 SECRET MODE ACTIVATED!"
-          );
-
-
-          setTimeout(
-            function () {
-
-              body.classList.remove(
-                "quinn-secret-mode"
-              );
-
-            },
-            3000
-          );
+          setTimeout(function () {
+            document.documentElement.classList.remove("quinn-secret-mode");
+          }, 3000);
 
         }
 
@@ -1608,19 +868,13 @@ if (secretBtn) {
      WELCOME MESSAGE
      ===================================================== */
 
-  setTimeout(
-    function () {
-
-      quinnToast(
-        "Welcome to Quinn's portfolio 🚀"
-      );
-
-    },
-    900
-  );
+  setTimeout(function () {
+    quinnToast("Welcome to Quinn's portfolio 🚀");
+  }, 900);
 
 
 })();
+
 /* =========================================================
    QUINN MOUSE GLOW + TRAIL
    ========================================================= */

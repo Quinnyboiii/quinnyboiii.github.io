@@ -16,13 +16,16 @@
 
   <nav>
 
-    <a class="logo" href="home.html">
+    <!-- REVIEW CHANGE: Links pointed to home.html, but this page is
+         index.html. Every Home link and the logo now point to index.html. -->
+
+    <a class="logo" href="index.html">
       QUINN<span>.</span>
     </a>
 
     <div class="nav-links">
 
-      <a class="active" href="home.html">
+      <a class="active" href="index.html">
         Home
       </a>
 
@@ -57,6 +60,9 @@
         Hey, I'm <span>Quinn.</span>
       </h1>
 
+      <!-- REVIEW NOTE (not changed, discuss with Quinn): This is a public website.
+         It shows a full name and school. Before publishing, consider whether
+         the last name and school should be left out. -->
       <p class="intro">
 
         My name is Quinn Kidder. I'm in Grade 9 and I attend
@@ -333,6 +339,8 @@
   </section>
 
 
+      <!-- REVIEW NOTE: There is no #goalBtn on this page, so this message can
+           never appear. Add a button that calls goalBtn, or delete this paragraph. -->
   <p
     id="goalMessage"
     class="message"
@@ -350,375 +358,14 @@
 </footer>
 
 
-<!-- SAY HELLO SCRIPT -->
-
-<script>
-
-  const helloBtn = document.getElementById("helloBtn");
-  const helloText = document.getElementById("helloText");
-
-  helloBtn.addEventListener("click", function() {
-
-    helloText.textContent =
-      "👋 Hey! Thanks for visiting my portfolio! 🚀";
-
-    helloText.classList.add("show");
-
-  });
-
-</script>
-
-
+<!-- REVIEW CHANGE: Removed the inline 'Say Hello' script. It declared
+     const helloBtn/helloText a second time, which stopped js/script.js from
+     running on this page (Surprise Me, project cards, etc. all broke).
+     The Say Hello button is now handled only by js/script.js. -->
 <script src="script.js"></script>
-<!-- ===== FUTURISTIC QUINN CURSOR ===== -->
-
-<style>
-/* Main cursor glow */
-#quinn-cursor {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 2147483647;
-
-    transform: translate(-50%, -50%);
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(255,255,255,0.9) 0%,
-            rgba(100,220,255,0.5) 15%,
-            rgba(120,80,255,0.25) 45%,
-            transparent 75%
-        );
-
-    box-shadow:
-        0 0 8px rgba(100,220,255,1),
-        0 0 20px rgba(100,180,255,0.8),
-        0 0 40px rgba(120,80,255,0.6),
-        0 0 70px rgba(200,60,255,0.35);
-
-    transition:
-        width 0.25s ease,
-        height 0.25s ease;
-}
-
-/* Outer futuristic ring */
-#quinn-cursor-ring {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 52px;
-    height: 52px;
-
-    border: 1px solid rgba(120,220,255,0.55);
-    border-radius: 50%;
-
-    pointer-events: none;
-    z-index: 2147483646;
-
-    transform: translate(-50%, -50%);
-
-    box-shadow:
-        0 0 12px rgba(100,200,255,0.4),
-        inset 0 0 12px rgba(140,80,255,0.25);
-
-    transition:
-        width 0.3s ease,
-        height 0.3s ease,
-        border-color 0.3s ease;
-}
-
-/* Little rotating ring */
-#quinn-cursor-ring::before {
-    content: "";
-    position: absolute;
-
-    inset: -5px;
-
-    border-radius: 50%;
-
-    border-top: 2px solid rgba(120,230,255,0.9);
-    border-right: 2px solid transparent;
-    border-bottom: 2px solid rgba(170,80,255,0.8);
-    border-left: 2px solid transparent;
-
-    animation: quinnRotate 2s linear infinite;
-}
-
-@keyframes quinnRotate {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-/* Trail particles */
-.quinn-trail {
-    position: fixed;
-
-    width: 6px;
-    height: 6px;
-
-    border-radius: 50%;
-
-    pointer-events: none;
-
-    z-index: 2147483645;
-
-    background: #9eeaff;
-
-    box-shadow:
-        0 0 6px #9eeaff,
-        0 0 14px #7c8cff,
-        0 0 25px rgba(180,80,255,0.7);
-
-    transform: translate(-50%, -50%);
-
-    animation: quinnTrail 0.7s ease-out forwards;
-}
-
-@keyframes quinnTrail {
-
-    0% {
-        opacity: 1;
-        transform:
-            translate(-50%, -50%)
-            scale(1);
-    }
-
-    50% {
-        opacity: 0.7;
-    }
-
-    100% {
-        opacity: 0;
-        transform:
-            translate(-50%, -50%)
-            scale(0);
-    }
-}
-
-/* Tiny sparkle particles */
-.quinn-spark {
-    position: fixed;
-
-    width: 3px;
-    height: 3px;
-
-    border-radius: 50%;
-
-    pointer-events: none;
-
-    z-index: 2147483644;
-
-    background: white;
-
-    box-shadow:
-        0 0 5px #fff,
-        0 0 12px #8eeaff,
-        0 0 20px #9b5cff;
-
-    animation: quinnSpark 0.8s ease-out forwards;
-}
-
-@keyframes quinnSpark {
-
-    0% {
-        opacity: 1;
-        transform: translate(0,0) scale(1);
-    }
-
-    100% {
-        opacity: 0;
-        transform:
-            translate(
-                var(--spark-x),
-                var(--spark-y)
-            )
-            scale(0);
-    }
-}
-
-/* Cursor gets bigger over interactive elements */
-body.quinn-hovering #quinn-cursor {
-    width: 55px;
-    height: 55px;
-}
-
-body.quinn-hovering #quinn-cursor-ring {
-    width: 72px;
-    height: 72px;
-
-    border-color: rgba(160,230,255,0.9);
-}
-
-/* Optional: hide normal cursor on desktop */
-@media (pointer: fine) {
-    body {
-        cursor: none;
-    }
-
-    a,
-    button,
-    .card,
-    .project,
-    .fun-card {
-        cursor: none;
-    }
-}
-</style>
-
-<script>
-(function () {
-
-    /* ==============================
-       CREATE CURSOR
-    ============================== */
-
-    const cursor = document.createElement("div");
-    cursor.id = "quinn-cursor";
-
-    const ring = document.createElement("div");
-    ring.id = "quinn-cursor-ring";
-
-    document.body.appendChild(cursor);
-    document.body.appendChild(ring);
-
-
-    /* ==============================
-       SMOOTH CURSOR MOVEMENT
-    ============================== */
-
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-
-    let cursorX = mouseX;
-    let cursorY = mouseY;
-
-    document.addEventListener("mousemove", function (e) {
-
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-
-        /* Create trail */
-        createTrail(e.clientX, e.clientY);
-
-    });
-
-
-    function animateCursor() {
-
-        cursorX += (mouseX - cursorX) * 0.25;
-        cursorY += (mouseY - cursorY) * 0.25;
-
-        cursor.style.left = cursorX + "px";
-        cursor.style.top = cursorY + "px";
-
-        ring.style.left = cursorX + "px";
-        ring.style.top = cursorY + "px";
-
-        requestAnimationFrame(animateCursor);
-    }
-
-    animateCursor();
-
-
-    /* ==============================
-       TRAIL
-    ============================== */
-
-    let trailCounter = 0;
-
-    function createTrail(x, y) {
-
-        trailCounter++;
-
-        /* Don't create too many particles */
-        if (trailCounter % 2 !== 0) {
-            return;
-        }
-
-        const dot = document.createElement("div");
-
-        dot.className = "quinn-trail";
-
-        dot.style.left = x + "px";
-        dot.style.top = y + "px";
-
-        document.body.appendChild(dot);
-
-        setTimeout(function () {
-            dot.remove();
-        }, 700);
-
-
-        /* Occasionally create sparkle */
-        if (trailCounter % 8 === 0) {
-
-            const spark = document.createElement("div");
-
-            spark.className = "quinn-spark";
-
-            spark.style.left = x + "px";
-            spark.style.top = y + "px";
-
-            spark.style.setProperty(
-                "--spark-x",
-                ((Math.random() - 0.5) * 40) + "px"
-            );
-
-            spark.style.setProperty(
-                "--spark-y",
-                ((Math.random() - 0.5) * 40) + "px"
-            );
-
-            document.body.appendChild(spark);
-
-            setTimeout(function () {
-                spark.remove();
-            }, 800);
-        }
-    }
-
-
-    /* ==============================
-       INTERACTIVE HOVER
-    ============================== */
-
-    document.addEventListener("mouseover", function (e) {
-
-        const interactive = e.target.closest(
-            "a, button, .card, .project, .fun-card"
-        );
-
-        if (interactive) {
-            document.body.classList.add("quinn-hovering");
-        }
-
-    });
-
-
-    document.addEventListener("mouseout", function (e) {
-
-        const interactive = e.target.closest(
-            "a, button, .card, .project, .fun-card"
-        );
-
-        if (interactive) {
-            document.body.classList.remove("quinn-hovering");
-        }
-
-    });
-
-
-})();
-</script>
+<!-- REVIEW CHANGE: Removed a second copy of the cursor glow/trail code.
+     js/script.js already creates the cursor, so the effect was running twice.
+     The inline CSS also used cursor:none, which hid the normal mouse pointer,
+     and its .quinn-spark style clashed with style.css. -->
 </body>
 </html>
