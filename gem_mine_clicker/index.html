@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gem Mine Clicker | Quinn</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .game-page { width: min(1180px, 92%); margin: 0 auto; padding: 48px 0 70px; }
+    .game-heading { text-align: center; margin-bottom: 28px; }
+    .game-heading h1 { margin: 10px 0; }
+    .game-heading p { color: var(--muted); }
+    .game-frame { width: 100%; aspect-ratio: 16 / 9; min-height: 320px; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: #080a12; box-shadow: 0 18px 55px rgba(0,0,0,.35); }
+    .game-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .game-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 22px; }
+    .game-note { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="logo" href="../index.html">QUINN<span>.</span></a>
+      <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About Me</a>
+        <a class="active" href="../work.html">My Work</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="game-page">
+    <section class="game-heading">
+      <p class="tag">💎 PLAY MY GAME</p>
+      <h1>Gem Mine <span>Clicker</span></h1>
+      <p>Mine gems, unlock upgrades, and build your underground fortune!</p>
+    </section>
+
+    <div class="game-frame">
+      <iframe src="./game/" title="Gem Mine Clicker game" allowfullscreen></iframe>
+    </div>
+
+    <div class="game-actions">
+      <a class="button blue" href="./game/" target="_blank" rel="noopener">Open Game Fullscreen ↗</a>
+      <a class="button purple" href="../work.html">← Back to My Work</a>
+    </div>
+    <p class="game-note"></code></p>
+  </main>
+</body>
+</html>
