@@ -1,371 +1,165 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8"/>
+    <link rel="manifest" href="manifest.webmanifest">
 
-  <title>Quinn | Home</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-  <link rel="stylesheet" href="css/style.css">
+    <meta name="theme-color" content="#000000" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+	<style>
+		body {
+			margin: 0;
+			padding: 0;
+			background-color: #000000;
+            overflow: hidden;
+		}
+        #canvasArea {
+            margin-left: auto;
+            margin-right: auto;
+            overflow: hidden;
+        }
+
+        
+	</style>
+    <!-- Libs and GDJS core files : -->
+		<script src="libs/jshashtable.js" crossorigin="anonymous"></script>
+	<script src="logger.js" crossorigin="anonymous"></script>
+	<script src="gd.js" crossorigin="anonymous"></script>
+	<script src="libs/rbush.js" crossorigin="anonymous"></script>
+	<script src="AsyncTasksManager.js" crossorigin="anonymous"></script>
+	<script src="inputmanager.js" crossorigin="anonymous"></script>
+	<script src="jsonmanager.js" crossorigin="anonymous"></script>
+	<script src="Model3DManager.js" crossorigin="anonymous"></script>
+	<script src="ResourceLoader.js" crossorigin="anonymous"></script>
+	<script src="ResourceCache.js" crossorigin="anonymous"></script>
+	<script src="timemanager.js" crossorigin="anonymous"></script>
+	<script src="polygon.js" crossorigin="anonymous"></script>
+	<script src="runtimeobject.js" crossorigin="anonymous"></script>
+	<script src="profiler.js" crossorigin="anonymous"></script>
+	<script src="RuntimeInstanceContainer.js" crossorigin="anonymous"></script>
+	<script src="runtimescene.js" crossorigin="anonymous"></script>
+	<script src="scenestack.js" crossorigin="anonymous"></script>
+	<script src="force.js" crossorigin="anonymous"></script>
+	<script src="RuntimeLayer.js" crossorigin="anonymous"></script>
+	<script src="layer.js" crossorigin="anonymous"></script>
+	<script src="RuntimeCustomObjectLayer.js" crossorigin="anonymous"></script>
+	<script src="timer.js" crossorigin="anonymous"></script>
+	<script src="runtimewatermark.js" crossorigin="anonymous"></script>
+	<script src="runtimegame.js" crossorigin="anonymous"></script>
+	<script src="variable.js" crossorigin="anonymous"></script>
+	<script src="variablescontainer.js" crossorigin="anonymous"></script>
+	<script src="oncetriggers.js" crossorigin="anonymous"></script>
+	<script src="runtimebehavior.js" crossorigin="anonymous"></script>
+	<script src="SpriteAnimator.js" crossorigin="anonymous"></script>
+	<script src="spriteruntimeobject.js" crossorigin="anonymous"></script>
+	<script src="affinetransformation.js" crossorigin="anonymous"></script>
+	<script src="CustomRuntimeObjectInstanceContainer.js" crossorigin="anonymous"></script>
+	<script src="CustomRuntimeObject.js" crossorigin="anonymous"></script>
+	<script src="CustomRuntimeObject2D.js" crossorigin="anonymous"></script>
+	<script src="indexeddb.js" crossorigin="anonymous"></script>
+	<script src="events-tools/commontools.js" crossorigin="anonymous"></script>
+	<script src="events-tools/variabletools.js" crossorigin="anonymous"></script>
+	<script src="events-tools/runtimescenetools.js" crossorigin="anonymous"></script>
+	<script src="events-tools/inputtools.js" crossorigin="anonymous"></script>
+	<script src="events-tools/objecttools.js" crossorigin="anonymous"></script>
+	<script src="events-tools/cameratools.js" crossorigin="anonymous"></script>
+	<script src="events-tools/soundtools.js" crossorigin="anonymous"></script>
+	<script src="events-tools/storagetools.js" crossorigin="anonymous"></script>
+	<script src="events-tools/stringtools.js" crossorigin="anonymous"></script>
+	<script src="events-tools/windowtools.js" crossorigin="anonymous"></script>
+	<script src="events-tools/networktools.js" crossorigin="anonymous"></script>
+	<script src="splash/gd-logo-light.js" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/pixi.js" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/pixi-filters-tools.js" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/runtimegame-pixi-renderer.js" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/runtimescene-pixi-renderer.js" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/layer-pixi-renderer.js" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/pixi-image-manager.js" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/pixi-bitmapfont-manager.js" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/spriteruntimeobject-pixi-renderer.js" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/CustomRuntimeObject2DPixiRenderer.js" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/DebuggerPixiRenderer.js" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/loadingscreen-pixi-renderer.js" crossorigin="anonymous"></script>
+	<script src="pixi-renderers/pixi-effects-manager.js" crossorigin="anonymous"></script>
+	<script src="howler-sound-manager/howler.min.js" crossorigin="anonymous"></script>
+	<script src="howler-sound-manager/howler-sound-manager.js" crossorigin="anonymous"></script>
+	<script src="fontfaceobserver-font-manager/fontfaceobserver.js" crossorigin="anonymous"></script>
+	<script src="fontfaceobserver-font-manager/fontfaceobserver-font-manager.js" crossorigin="anonymous"></script>
+	<script src="gdjs-evtsext__buttonstates__buttonfsm.js" crossorigin="anonymous"></script>
+	<script src="gdjs-evtsext__buttonstates__buttonscaletween.js" crossorigin="anonymous"></script>
+	<script src="gdjs-evtsext__panelspritebutton__bitmaptextstylestate.js" crossorigin="anonymous"></script>
+	<script src="gdjs-evtsext__panelspritebutton__buttonfsm.js" crossorigin="anonymous"></script>
+	<script src="gdjs-evtsext__panelspritebutton__isingameedition-func.js" crossorigin="anonymous"></script>
+	<script src="gdjs-evtsext__panelspritebutton__panelspritebutton.js" crossorigin="anonymous"></script>
+	<script src="gdjs-evtsext__panelspritebutton__textstylestate.js" crossorigin="anonymous"></script>
+	<script src="gdjs-evtsext__panelspritecontinuousbar__panelspritecontinuousbar.js" crossorigin="anonymous"></script>
+	<script src="gdjs-evtsext__panelspritecontinuousbar__resourcebar.js" crossorigin="anonymous"></script>
+	<script src="gdjs-evtsext__particleemitter3d__definehelperclasses-func.js" crossorigin="anonymous"></script>
+	<script src="gdjs-evtsext__particleemitter3d__onscenepreevents-func.js" crossorigin="anonymous"></script>
+	<script src="gdjs-evtsext__scorecounter__isingameedition-func.js" crossorigin="anonymous"></script>
+	<script src="gdjs-evtsext__scorecounter__rollingcounter.js" crossorigin="anonymous"></script>
+	<script src="gdjs-evtsext__scorecounter__scorecounter.js" crossorigin="anonymous"></script>
+	<script src="gdjs-evtsext__scorecounter__shakeobject_positionanglescale.js" crossorigin="anonymous"></script>
+	<script src="Extensions/AnchorBehavior/anchorruntimebehavior.js" crossorigin="anonymous"></script>
+	<script src="Extensions/BBText/bbtextruntimeobject-pixi-renderer.js" crossorigin="anonymous"></script>
+	<script src="Extensions/BBText/bbtextruntimeobject.js" crossorigin="anonymous"></script>
+	<script src="Extensions/BBText/pixi-multistyle-text/dist/pixi-multistyle-text.umd.js" crossorigin="anonymous"></script>
+	<script src="Extensions/BitmapText/bitmaptextruntimeobject-pixi-renderer.js" crossorigin="anonymous"></script>
+	<script src="Extensions/BitmapText/bitmaptextruntimeobject.js" crossorigin="anonymous"></script>
+	<script src="Extensions/DestroyOutsideBehavior/destroyoutsideruntimebehavior.js" crossorigin="anonymous"></script>
+	<script src="Extensions/PanelSpriteObject/panelspriteruntimeobject-pixi-renderer.js" crossorigin="anonymous"></script>
+	<script src="Extensions/PanelSpriteObject/panelspriteruntimeobject.js" crossorigin="anonymous"></script>
+	<script src="Extensions/ParticleSystem/particleemitterobject-pixi-renderer.js" crossorigin="anonymous"></script>
+	<script src="Extensions/ParticleSystem/particleemitterobject.js" crossorigin="anonymous"></script>
+	<script src="Extensions/ParticleSystem/pixi-particles-pixi-renderer.min.js" crossorigin="anonymous"></script>
+	<script src="Extensions/TextObject/textruntimeobject-pixi-renderer.js" crossorigin="anonymous"></script>
+	<script src="Extensions/TextObject/textruntimeobject.js" crossorigin="anonymous"></script>
+	<script src="Extensions/TiledSpriteObject/tiledspriteruntimeobject-pixi-renderer.js" crossorigin="anonymous"></script>
+	<script src="Extensions/TiledSpriteObject/tiledspriteruntimeobject.js" crossorigin="anonymous"></script>
+	<script src="Extensions/TweenBehavior/TweenManager.js" crossorigin="anonymous"></script>
+	<script src="Extensions/TweenBehavior/tweenruntimebehavior.js" crossorigin="anonymous"></script>
+	<script src="object-capabilities/AnimatableBehavior.js" crossorigin="anonymous"></script>
+	<script src="object-capabilities/EffectBehavior.js" crossorigin="anonymous"></script>
+	<script src="object-capabilities/FlippableBehavior.js" crossorigin="anonymous"></script>
+	<script src="object-capabilities/OpacityBehavior.js" crossorigin="anonymous"></script>
+	<script src="object-capabilities/ResizableBehavior.js" crossorigin="anonymous"></script>
+	<script src="object-capabilities/ScalableBehavior.js" crossorigin="anonymous"></script>
+	<script src="object-capabilities/TextContainerBehavior.js" crossorigin="anonymous"></script>
+	<script src="Extensions/3D/DirectionalLight.js" crossorigin="anonymous"></script>
+	<script src="Extensions/3D/HemisphereLight.js" crossorigin="anonymous"></script>
+	<script src="Extensions/Effects/outline-pixi-filter.js" crossorigin="anonymous"></script>
+	<script src="Extensions/Effects/pixi-filters/filter-outline.js" crossorigin="anonymous"></script>
+	<script src="code0.js" crossorigin="anonymous"></script>
+	<script src="code1.js" crossorigin="anonymous"></script>
+	<script src="data.js" crossorigin="anonymous"></script>
+
+
 </head>
-
 <body>
 
-<header>
+    
+	<script>
 
-  <nav>
+    (function() {
+        //Initialization
+        var game = new gdjs.RuntimeGame(gdjs.projectData, gdjs.runtimeGameOptions);
 
-    <!-- REVIEW CHANGE: Links pointed to home.html, but this page is
-         index.html. Every Home link and the logo now point to index.html. -->
+        //Create a renderer
+        game.getRenderer().createStandardCanvas(document.body);
 
-    <a class="logo" href="index.html">
-      QUINN<span>.</span>
-    </a>
+        //Bind keyboards/mouse/touch events
+        game.getRenderer().bindStandardEvents(game.getInputManager(), window, document);
 
-    <div class="nav-links">
+        //Load all assets and start the game
+        game.loadAllAssets(function() {
+            game.startGameLoop();
+        });
+    })();
 
-      <a class="active" href="index.html">
-        Home
-      </a>
-
-      <a href="about.html">
-        About Me
-      </a>
-
-      <a href="work.html">
-        My Work
-      </a>
-
-    </div>
-
-  </nav>
-
-</header>
-
-
-<main>
-
-  <!-- HERO -->
-
-  <section class="hero">
-
-    <div class="hero-text">
-
-      <p class="tag">
-        ⚡ WELCOME TO MY WEBSITE
-      </p>
-
-      <h1>
-        Hey, I'm <span>Quinn.</span>
-      </h1>
-
-      <!-- REVIEW NOTE (not changed, discuss with Quinn): This is a public website.
-         It shows a full name and school. Before publishing, consider whether
-         the last name and school should be left out. -->
-      <p class="intro">
-
-        My name is Quinn Kidder. I'm in Grade 9 and I attend
-        Sutherland Secondary. I like playing sports and video games.
-        I also enjoy skiing, playing trumpet, hanging out with friends,
-        and learning how to code.
-
-      </p>
-
-
-      <div class="buttons">
-
-        <a
-          class="button blue"
-          href="about.html"
-        >
-          👋 About Me
-        </a>
-
-
-        <a
-          class="button purple"
-          href="work.html"
-        >
-          🛠️ My Work
-        </a>
-
-
-        <button
-          class="button pink"
-          id="surpriseBtn"
-          type="button"
-        >
-          🎲 Surprise Me
-        </button>
-
-      </div>
-
-
-      <p
-        id="surpriseText"
-        class="message"
-      ></p>
-
-    </div>
-
-
-    <!-- PROFILE CARD -->
-
-    <div class="profile-card">
-
-      <div class="avatar">
-        Q
-      </div>
-
-      <h2>
-        Quinn Kidder
-      </h2>
-
-      <p>
-        Grade 9 • Sutherland Secondary
-      </p>
-
-
-      <div class="mini-stats">
-
-        <div>
-          <strong>⚽</strong>
-          <small>Soccer</small>
-        </div>
-
-        <div>
-          <strong>🎮</strong>
-          <small>Gaming</small>
-        </div>
-
-        <div>
-          <strong>🏔️</strong>
-          <small>Skiing</small>
-        </div>
-
-      </div>
-
-
-      <!-- SAY HELLO -->
-
-      <button
-        class="small-button"
-        id="helloBtn"
-        type="button"
-      >
-        👋 Say Hello
-      </button>
-
-
-      <p
-        id="helloText"
-        class="message"
-      ></p>
-
-    </div>
-
-  </section>
-
-
-  <!-- ABOUT PREVIEW -->
-
-  <section class="section">
-
-    <p class="tag">
-      👤 ABOUT ME
-    </p>
-
-    <h2>
-      A little about me
-    </h2>
-
-    <p>
-      I like sports, video games, skiing, science, music,
-      and spending time with my friends.
-    </p>
-
-
-    <div class="info-grid">
-
-      <div class="info-box">
-        <strong>⚽ Sport</strong>
-        <span>Soccer</span>
-      </div>
-
-      <div class="info-box">
-        <strong>🔬 Subject</strong>
-        <span>Science</span>
-      </div>
-
-      <div class="info-box">
-        <strong>🎺 Instrument</strong>
-        <span>Trumpet</span>
-      </div>
-
-      <div class="info-box">
-        <strong>🥩 Food</strong>
-        <span>Steak</span>
-      </div>
-
-      <div class="info-box">
-        <strong>🐶 Animal</strong>
-        <span>Dogs</span>
-      </div>
-
-      <div class="info-box">
-        <strong>❄️ Season</strong>
-        <span>Winter</span>
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- INTERACTIVE CARDS -->
-
-  <section class="section">
-
-    <p class="tag">
-      🎮 CLICK A CARD
-    </p>
-
-    <h2>
-      Things I like
-    </h2>
-
-
-    <div class="cards">
-
-      <button
-        class="card"
-        type="button"
-        data-message="⚽ Soccer is one of the sports I spend a lot of time playing. I also play field hockey."
-      >
-
-        <span>⚽</span>
-
-        <h3>
-          Sports
-        </h3>
-
-        <p>
-          Soccer and field hockey.
-        </p>
-
-      </button>
-
-
-      <button
-        class="card"
-        type="button"
-        data-message="🎮 I like playing video games and I want to build my own game by the end of class."
-      >
-
-        <span>🎮</span>
-
-        <h3>
-          Video Games
-        </h3>
-
-        <p>
-          Gaming and creating games.
-        </p>
-
-      </button>
-
-
-      <button
-        class="card"
-        type="button"
-        data-message="🏔️ I'm proud that I can ski a double-black run."
-      >
-
-        <span>🏔️</span>
-
-        <h3>
-          Skiing
-        </h3>
-
-        <p>
-          I enjoy challenging ski runs.
-        </p>
-
-      </button>
-
-    </div>
-
-
-    <p
-      id="cardMessage"
-      class="message"
-    ></p>
-
-  </section>
-
-
-  <!-- GOAL -->
-
-  <section class="callout">
-
-    <div>
-
-      <p class="tag">
-        🚀 MY GOAL
-      </p>
-
-      <h2>
-        Learn coding and build a game.
-      </h2>
-
-      <p>
-        My goal for this course is to better understand
-        coding and become more proficient at it.
-      </p>
-
-    </div>
-
-
-    <!-- START MISSION -->
-
-    <a
-      class="button blue"
-      href="about.html"
-    >
-      🚀 Start Mission
-    </a>
-
-  </section>
-
-
-      <!-- REVIEW NOTE: There is no #goalBtn on this page, so this message can
-           never appear. Add a button that calls goalBtn, or delete this paragraph. -->
-  <p
-    id="goalMessage"
-    class="message"
-  ></p>
-
-</main>
-
-
-<footer>
-
-  <p>
-    © 2026 Quinn Kidder • Made with HTML, CSS & JavaScript.
-  </p>
-
-</footer>
-
-
-<!-- REVIEW CHANGE: Removed the inline 'Say Hello' script. It declared
-     const helloBtn/helloText a second time, which stopped js/script.js from
-     running on this page (Surprise Me, project cards, etc. all broke).
-     The Say Hello button is now handled only by js/script.js. -->
-<script src="script.js"></script>
-<!-- REVIEW CHANGE: Removed a second copy of the cursor glow/trail code.
-     js/script.js already creates the cursor, so the effect was running twice.
-     The inline CSS also used cursor:none, which hid the normal mouse pointer,
-     and its .quinn-spark style clashed with style.css. -->
+	</script>
 </body>
 </html>
