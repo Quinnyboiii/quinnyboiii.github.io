@@ -327,7 +327,11 @@ const projects = {
     text:
       "Coming Soon! 🚀"
 
-  }
+  },
+  gem: {
+  title: "💎 Gem Mine Clicker",
+  text: "Mine gems, unlock upgrades, and build your fortune!"
+}
 
 };
 
@@ -349,7 +353,10 @@ projectButtons.forEach(
           projects[
             button.dataset.project
           ];
-
+if (button.dataset.project === "gem") {
+  window.location.href = "gem_mine_clicker/index.html";
+  return;
+}
 
         projectInfo.innerHTML = `
 
