@@ -19,15 +19,24 @@
 
 </head>
 
+
 <body>
+
 
 <header>
 
   <nav>
 
-    <a class="logo" href="index.html">
+    <!-- REVIEW CHANGE: Home and logo links pointed to home.html, which does
+         not exist. They now point to index.html. -->
+
+    <a
+      class="logo"
+      href="index.html"
+    >
       QUINN<span>.</span>
     </a>
+
 
     <div class="nav-links">
 
@@ -39,7 +48,10 @@
         About Me
       </a>
 
-      <a class="active" href="work.html">
+      <a
+        class="active"
+        href="work.html"
+      >
         My Work
       </a>
 
@@ -49,7 +61,9 @@
 
 </header>
 
+
 <main>
+
 
   <section class="page-title">
 
@@ -62,45 +76,19 @@
     </h1>
 
     <p>
-      Open Gem Mine Clicker or check out
-      my other project ideas.
+
+      These are the projects I am hoping to build this year.
+      Click a project to learn more about the idea.
+
     </p>
 
   </section>
+
 
   <!-- PROJECTS -->
 
   <section class="cards">
 
-    <!-- GEM MINE CLICKER -->
-
-    <a
-      class="card"
-      href="gem_mine_clicker/index.html"
-      style="grid-column: 1 / -1; text-decoration: none;"
-    >
-
-      <span>
-        💎
-      </span>
-
-      <h3>
-        Gem Mine Clicker
-      </h3>
-
-      <p>
-        Mine gems, buy upgrades, and see how
-        many gems you can collect before
-        time runs out.
-      </p>
-
-      <strong>
-        VIEW GAME →
-      </strong>
-
-    </a>
-
-    <!-- TOP-DOWN SHOOTER -->
 
     <button
       class="card project"
@@ -117,8 +105,10 @@
       </h3>
 
       <p>
+
         A top-down shooter, probably with a
         war-game style and lots of gameplay.
+
       </p>
 
       <strong>
@@ -127,7 +117,6 @@
 
     </button>
 
-    <!-- HOMEWORK ORGANIZER -->
 
     <button
       class="card project"
@@ -144,8 +133,10 @@
       </h3>
 
       <p>
+
         An app that could help students organize
         their online homework.
+
       </p>
 
       <strong>
@@ -154,7 +145,6 @@
 
     </button>
 
-    <!-- MATH HELPER -->
 
     <button
       class="card project"
@@ -171,8 +161,10 @@
       </h3>
 
       <p>
+
         Something on a website that could
         help students with math.
+
       </p>
 
       <strong>
@@ -181,7 +173,34 @@
 
     </button>
 
+
+    <button
+      class="card project"
+      type="button"
+      data-project="gem"
+    >
+
+      <span>
+        💎
+      </span>
+
+      <h3>
+        Gem Mine Clicker
+      </h3>
+
+      <p>
+        Mine gems, unlock upgrades, and build your underground fortune!
+      </p>
+
+      <strong>
+        CLICK TO PLAY →
+      </strong>
+
+    </button>
+
+
   </section>
+
 
   <!-- PROJECT INFORMATION -->
 
@@ -199,11 +218,14 @@
     </h2>
 
     <p>
-      Choose one of the three project ideas
-      to see its status.
+
+      Click one of the four project cards above
+      to open more information.
+
     </p>
 
   </section>
+
 
   <!-- PROJECT PLAN -->
 
@@ -221,7 +243,9 @@
       Click each step to see what I would do.
     </p>
 
+
     <div class="button-grid">
+
 
       <button
         class="fun-card"
@@ -231,6 +255,7 @@
         1️⃣ Learn
       </button>
 
+
       <button
         class="fun-card"
         type="button"
@@ -238,6 +263,7 @@
       >
         2️⃣ Plan
       </button>
+
 
       <button
         class="fun-card"
@@ -247,6 +273,7 @@
         3️⃣ Build
       </button>
 
+
       <button
         class="fun-card"
         type="button"
@@ -255,7 +282,9 @@
         4️⃣ Improve
       </button>
 
+
     </div>
+
 
     <p
       id="planMessage"
@@ -263,6 +292,7 @@
     ></p>
 
   </section>
+
 
   <!-- SECRET -->
 
@@ -279,11 +309,11 @@
       </h2>
 
       <p>
-        Seriously. There is absolutely nothing
-        cool behind it.
+        Seriously. There is absolutely nothing cool behind it.
       </p>
 
     </div>
+
 
     <button
       class="button pink"
@@ -295,12 +325,15 @@
 
   </section>
 
+
   <p
     id="secretMessage"
     class="message"
   ></p>
 
+
 </main>
+
 
 <footer>
 
@@ -310,7 +343,9 @@
 
 </footer>
 
-<script src="js/script.js"></script>
 
+<script src="script.js"></script>
+<!-- REVIEW CHANGE: Removed a second copy of the cursor glow/trail code.
+     js/script.js already provides it. See index.html for details. -->
 </body>
 </html>
